@@ -1,0 +1,1 @@
+{"valid": true, "level": "A", "milestone": "L3", "score": 0.021273243790363, "objective": 0.021273243790363, "improves_record": true, "message": "Certified first downward zero for every point of the fixed input box."}
