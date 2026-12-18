@@ -715,7 +715,7 @@ def main():
     print(f"  Convergence |dt*|   = {mp.nstr(abs(tz0 - tz0_ref), 6)}")
     print(f"  Convergence |ds*|   = {mp.nstr(abs(sz0 - sz0_ref), 6)}")
 
-    print("\n[2] Exact parameter sensitivities at central point:")
+    print("\n[2] Symmetric finite-difference parameter sensitivities at central point:")
     lin_width = mp.mpf(0)
     sens_rows = []
     for i, name in enumerate(PARAM_NAMES):
@@ -753,9 +753,9 @@ def main():
     print(f"  Nonlinearity vs linear = {mp.nstr(true_width - lin_width, 8)} dex")
 
     # ------------------------------------------------------------------
-    # 2. Exact 1-ULP optimization for the fixed single-box verifier
+    # 2. Local 1-ULP search for the fixed single-box verifier
     # ------------------------------------------------------------------
-    print("\n[4] Exact 1-ULP (10^-15) optimization for fixed single-box verifier:")
+    print("\n[4] Local 1-ULP (10^-15) search for fixed single-box verifier (global optimality unproved):")
     cert = IntervalCertifier(dps=35)
     opt = optimize_verifier_floor(cert)
     t_low_str = fmt_15(opt["t_low_int"])
@@ -825,7 +825,7 @@ def main():
         except ValueError as err:
             print(f"  {label}: REJECTED ({err})")
 
-    # Branch-elimination check for global optimality across ceil(8*t) transitions
+    # Coarse branch-elimination diagnostic across ceil(8*t) transitions (not a global verifier optimality proof)
     st_195 = cert.advance_until(cert.box_initial_state(), Fraction(195, 10), False)
     s_195_a = cert.field_log(Fraction(195, 10), st_195).a
     print(f"  Branch t_low <= 19.5 (steps_L <= 156): s(19.5).a = {float(s_195_a):.8f} => width >= {float(s_max_lo - s_195_a):.6f} dex >> {width_str}")
